@@ -1,0 +1,67 @@
+<%- include('../partials/header') %>
+
+<div class="max-w-lg mx-auto bg-white p-8 rounded-xl shadow border border-slate-200">
+    <h2 class="text-xl font-bold mb-6 text-slate-800">Buat Pesanan Baru</h2>
+    
+    <form action="/orders/store" method="POST" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Pelanggan</label>
+            <input type="text" name="nama_pelanggan" required class="w-full rounded-lg border-slate-300 border px-4 py-2 focus:ring-2 focus:ring-emerald-500 outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Pilih Menu</label>
+                <select name="menu_id" id="menuSelect" required class="w-full rounded-lg border-slate-300 border px-4 py-2 bg-white">
+                    <option value="" data-harga="0">-- Pilih --</option>
+                    <% menus.forEach(m => { %>
+                        <option value="<%= m.id %>" data-harga="<%= m.harga_menu %>"><%= m.nama_menu %> - Rp <%= m.harga_menu %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Jumlah</label>
+                <input type="number" name="jumlah_pesanan" id="jumlahInput" min="1" value="1" required class="w-full rounded-lg border-slate-300 border px-4 py-2">
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Total Biaya (Otomatis)</label>
+            <input type="number" name="total_harga" id="biayaInput" readonly class="w-full rounded-lg bg-slate-100 border-slate-200 border px-4 py-2 cursor-not-allowed">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Status</label>
+            <select name="status" class="w-full rounded-lg border-slate-300 border px-4 py-2 bg-white">
+                <option value="Pending">Pending</option>
+                <option value="Diproses">Diproses</option>
+                <option value="Selesai">Selesai</option>
+            </select>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+            <a href="/orders" class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">Batal</a>
+            <button type="submit" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700">Simpan Order</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const menuSelect = document.getElementById('menuSelect');
+    const jumlahInput = document.getElementById('jumlahInput');
+    const biayaInput = document.getElementById('biayaInput');
+
+    function hitung() {
+        // Ambil data-harga dari option yang dipilih
+        const selectedOption = menuSelect.options[menuSelect.selectedIndex];
+        const harga = selectedOption.getAttribute('data-harga') || 0;
+        const jumlah = jumlahInput.value || 0;
+        
+        biayaInput.value = parseInt(harga) * parseInt(jumlah);
+    }
+
+    menuSelect.addEventListener('change', hitung);
+    jumlahInput.addEventListener('input', hitung);
+</script>
+
+<%- include('../partials/footer') %>
