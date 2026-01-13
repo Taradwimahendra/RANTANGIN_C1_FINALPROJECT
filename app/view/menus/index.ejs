@@ -1,36 +1,73 @@
 <%- include('../partials/header') %>
 
-<div class="flex justify-between items-center mb-6">
-    <h2 class="text-2xl font-bold text-slate-800">Daftar Menu</h2>
-    <a href="/menus/create" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700">
-        + Tambah Menu
-    </a>
+<!-- HEADER -->
+<div class="flex justify-between items-center mb-8 animate-fade-up">
+  <div>
+    <h2 class="text-2xl font-extrabold text-slate-800">🍽️ Daftar Menu</h2>
+    <p class="text-sm text-slate-500">Kelola menu makanan katering</p>
+  </div>
+
+  <a href="/menus/create"
+     class="bg-emerald-600 text-white px-5 py-2 rounded-xl text-sm font-semibold
+            hover:bg-emerald-700 transition shadow">
+    + Tambah Menu
+  </a>
 </div>
 
-<div class="bg-white rounded-lg shadow border border-slate-200 overflow-hidden">
-    <table class="w-full text-left border-collapse">
-        <thead class="bg-slate-50 border-b border-slate-200">
-            <tr>
-                <th class="px-6 py-3 text-sm font-semibold text-slate-600">ID</th>
-                <th class="px-6 py-3 text-sm font-semibold text-slate-600">Nama Menu</th>
-                <th class="px-6 py-3 text-sm font-semibold text-slate-600">Harga</th>
-                <th class="px-6 py-3 text-sm font-semibold text-slate-600 text-right">Aksi</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100">
-            <% menus.forEach(item => { %>
-            <tr class="hover:bg-slate-50">
-                <td class="px-6 py-4 text-slate-500">#<%= item.id %></td>
-                <td class="px-6 py-4 font-medium text-slate-800"><%= item.nama_menu %></td>
-                <td class="px-6 py-4 text-slate-600">Rp <%= item.harga_menu.toLocaleString('id-ID') %></td>
-                <td class="px-6 py-4 text-right space-x-2">
-                    <a href="/menus/edit/<%= item.id %>" class="text-amber-600 hover:text-amber-800 text-sm font-medium">Edit</a>
-                    <a href="/menus/delete/<%= item.id %>" class="text-red-600 hover:text-red-800 text-sm font-medium" onclick="return confirm('Yakin hapus menu ini?')">Hapus</a>
-                </td>
-            </tr>
-            <% }) %>
-        </tbody>
-    </table>
+<!-- TABLE CARD -->
+<div class="bg-white rounded-2xl shadow border border-slate-200
+            hover:shadow-xl transition-all duration-300
+            animate-fade-up">
+
+  <table class="w-full text-left border-collapse">
+    <thead class="bg-slate-50 border-b border-slate-200">
+      <tr>
+        <th class="px-5 py-3 text-xs font-bold text-slate-600 uppercase">ID</th>
+        <th class="px-5 py-3 text-xs font-bold text-slate-600 uppercase">Nama Menu</th>
+        <th class="px-5 py-3 text-xs font-bold text-slate-600 uppercase">Harga</th>
+        <th class="px-5 py-3 text-xs font-bold text-slate-600 uppercase text-right">Aksi</th>
+      </tr>
+    </thead>
+
+    <tbody class="divide-y divide-slate-100">
+      <% menus.forEach((item, i) => { %>
+      <tr class="hover:bg-slate-50 transition animate-fade-up"
+          style="animation-delay:<%= i * 0.05 %>s">
+
+        <td class="px-5 py-4 text-slate-500 text-sm font-mono">
+          #<%= item.id %>
+        </td>
+
+        <td class="px-5 py-4 font-semibold text-slate-800">
+          <%= item.nama_menu %>
+        </td>
+
+        <td class="px-5 py-4 font-semibold text-slate-700">
+          Rp <%= item.harga_menu.toLocaleString('id-ID') %>
+        </td>
+
+        <td class="px-5 py-4 text-right space-x-3">
+          <a href="/menus/edit/<%= item.id %>"
+             class="text-amber-600 hover:text-amber-800 font-semibold transition">
+            Edit
+          </a>
+          <a href="/menus/delete/<%= item.id %>"
+             onclick="return confirm('Yakin hapus menu ini?')"
+             class="text-red-600 hover:text-red-800 font-semibold transition">
+            Hapus
+          </a>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <% if (menus.length === 0) { %>
+    <div class="text-center py-16 text-slate-500 animate-fade-up">
+      📭 Belum ada menu
+    </div>
+  <% } %>
+
 </div>
 
 <%- include('../partials/footer') %>
